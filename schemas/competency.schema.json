@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aisa:schema:competency:0.1.0",
+  "title": "AISA Competency Definition",
+  "description": "Schema for an individual competency definition in the AISA v0.1.0 competency registry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "description",
+    "evidence_expectations"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "enum": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "description": "Canonical AISA competency identifier."
+    },
+    "name": {
+      "$ref": "#/$defs/nonBlankString",
+      "description": "English competency name."
+    },
+    "description": {
+      "$ref": "#/$defs/nonBlankString",
+      "description": "Definition of the professional competency."
+    },
+    "evidence_expectations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonBlankString"
+      },
+      "description": "Observable evidence expectations for the competency."
+    }
+  },
+  "$defs": {
+    "nonBlankString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  }
+}
