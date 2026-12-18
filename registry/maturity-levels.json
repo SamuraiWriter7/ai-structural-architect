@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1.0",
+  "maturity_levels": [
+    {
+      "id": "L0",
+      "name": "Observer",
+      "description": "Understands and explains basic structural concepts"
+    },
+    {
+      "id": "L1",
+      "name": "Practitioner",
+      "description": "Analyzes and modifies existing structures"
+    },
+    {
+      "id": "L2",
+      "name": "Designer",
+      "description": "Produces independent structural specifications"
+    },
+    {
+      "id": "L3",
+      "name": "Architect",
+      "description": "Integrates structures and governs complex boundaries"
+    },
+    {
+      "id": "L4",
+      "name": "Research Architect",
+      "description": "Investigates new structural principles and validation methods"
+    }
+  ],
+  "assessment_rules": [
+    "Maturity MUST be assessed separately for each competency.",
+    "A claimed level MUST be supported by evidence appropriate to that level and competency.",
+    "L1 through L3 require the relevant lower-level foundational capabilities. L4 requires relevant L0–L3 foundations and research-oriented evidence within the assessed competency.",
+    "An unassessed competency MUST remain unassessed. It MUST NOT be represented as L0.",
+    "L0 is itself a demonstrated level.",
+    "L4 does not imply superiority in every operational context, and does not require proof of a world-first discovery.",
+    "Independent design at L2 means accountable authorship and the ability to explain and defend structural decisions. It does not prohibit AI assistance, collaboration, or review.",
+    "No maturity level confers operational authority, employment eligibility, or professional certification.",
+    "AISA v0.1.0 does not define an aggregate competency score or universal professional rank."
+  ]
+}
