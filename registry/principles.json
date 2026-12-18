@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1.0",
+  "principles": [
+    {
+      "id": "P01",
+      "name": "Objective First",
+      "description": "Define legitimate objectives before significant design commitments",
+      "commitments": [
+        "Human-defined objectives and legitimate requirements take precedence over unconditional performance maximization.",
+        "Objectives, constraints, and acceptance conditions MUST be identified before significant design commitments are made."
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "Structure First",
+      "description": "Establish relationships and constraints before implementation commitments where feasible",
+      "commitments": [
+        "Structural relationships, dependencies, interfaces, and constraints SHOULD be established before implementation commitments are made.",
+        "Design MUST remain open to revision when evidence, practical limitations, or requirements change."
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "Explicit Boundaries",
+      "description": "Make authority, responsibility, prohibitions, and escalation explicit",
+      "commitments": [
+        "Authority, responsibility, permissions, prohibited actions, and escalation conditions MUST be explicit.",
+        "No AI component may be assumed to possess authority merely because it has the technical capability to perform an action."
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "Necessary and Sufficient Intelligence",
+      "description": "Use resources proportionate to objectives and risks without sacrificing mandatory safety or quality",
+      "commitments": [
+        "Reasoning capabilities and resources SHOULD be proportionate to the objectives, risks, and operational requirements.",
+        "Resource reduction MUST NOT compromise mandatory safety or quality requirements."
+      ]
+    },
+    {
+      "id": "P05",
+      "name": "Verifiability",
+      "description": "Identify validation criteria, evidence, and unresolved uncertainty",
+      "commitments": [
+        "Structural claims MUST have identifiable validation criteria and appropriate supporting evidence.",
+        "Assumptions, uncertainties, and unverified properties MUST be distinguished from verified findings.",
+        "Successful validation MUST NOT be represented as proof of properties outside the scope of that validation."
+      ]
+    },
+    {
+      "id": "P06",
+      "name": "Reversibility",
+      "description": "Support interruption, modification, withdrawal, and recovery where feasible",
+      "commitments": [
+        "Systems SHOULD support interruption, modification, withdrawal, containment, and recovery where feasible.",
+        "Irreversible actions MUST be identified and governed by appropriate authorization procedures."
+      ]
+    },
+    {
+      "id": "P07",
+      "name": "Human Sovereignty",
+      "description": "Retain legitimate human authorization and accountable governance",
+      "commitments": [
+        "Ultimate objectives, legitimate authorization, and accountability MUST remain attributable to accountable human decision-makers or institutions.",
+        "AI systems MUST NOT expand their own authority without legitimate authorization.",
+        "Human authorization does not override applicable obligations, the rights of affected persons, or mandatory safety constraints."
+      ]
+    }
+  ]
+}
