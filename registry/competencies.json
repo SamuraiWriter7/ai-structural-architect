@@ -1,0 +1,82 @@
+{
+  "schema_version": "0.1.0",
+  "competencies": [
+    {
+      "id": "C01",
+      "name": "Objective Analysis",
+      "description": "The ability to translate legitimate human objectives into explicit requirements, constraints, exclusions, priorities, and verifiable acceptance conditions.",
+      "evidence_expectations": [
+        "Objective and requirement specifications.",
+        "Explicit non-goals and constraints.",
+        "Rationale for resolving conflicting requirements.",
+        "Traceability from objectives to acceptance criteria."
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "Structural Design",
+      "description": "The ability to define components, relationships, dependencies, interfaces, and constraints that allow a system to fulfill its intended objectives.",
+      "evidence_expectations": [
+        "Structural specifications and component models.",
+        "Interface and dependency descriptions.",
+        "Documented alternative designs and trade-offs.",
+        "Structural revision and failure analysis records."
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "Boundary Design",
+      "description": "The ability to define and evaluate authority, permissions, prohibitions, responsibility, human oversight, and escalation conditions within AI systems.",
+      "evidence_expectations": [
+        "Authority boundary models.",
+        "Permission and prohibition matrices.",
+        "Approval, delegation, and revocation rules.",
+        "Boundary violation and escalation scenarios."
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "Resource Governance",
+      "description": "The ability to allocate, monitor, and constrain reasoning resources in proportion to objectives, risks, and required quality while preserving mandatory safety controls.",
+      "evidence_expectations": [
+        "Reasoning budgets with explicit units and limits.",
+        "Resource measurement and allocation methods.",
+        "Exhaustion, degradation, and escalation rules.",
+        "Resource efficiency and quality trade-off analysis."
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "Coordination Design",
+      "description": "The ability to specify how components, models, agents, and humans communicate, delegate responsibilities, coordinate activities, and handle failures within authorized boundaries.",
+      "evidence_expectations": [
+        "Communication and coordination protocols.",
+        "Message formats, interaction sequences, and interfaces.",
+        "Delegation and escalation rules.",
+        "Failure-handling and coordination termination scenarios."
+      ]
+    },
+    {
+      "id": "C06",
+      "name": "Safety and Recovery",
+      "description": "The ability to identify foreseeable structural risks and design prevention, containment, interruption, termination, and authorized recovery mechanisms.",
+      "evidence_expectations": [
+        "Risk and failure scenario analysis.",
+        "Stop conditions and containment specifications.",
+        "Recovery points and restart authorization rules.",
+        "Documented residual risks and irreversible effects."
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "Structural Validation",
+      "description": "The ability to establish validation criteria, evaluate structural claims against appropriate evidence, identify limitations, and document findings and corrective actions.",
+      "evidence_expectations": [
+        "Explicit validation criteria and test specifications.",
+        "Positive and negative test results.",
+        "Traceability between claims, evidence, and findings.",
+        "Review reports, counterexamples, and corrective action records."
+      ]
+    }
+  ]
+}
