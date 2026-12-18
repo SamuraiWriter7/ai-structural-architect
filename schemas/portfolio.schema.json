@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aisa:schema:portfolio:0.1.0",
+  "title": "AISA Structural Design and Architect Portfolio",
+  "description": "Schema for standalone structural design records and architect portfolio records in AISA v0.1.0.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/structuralDesign"
+    },
+    {
+      "$ref": "#/$defs/architectPortfolio"
+    }
+  ],
+  "$defs": {
+    "nonBlankString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "domainEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain_id",
+        "applicability",
+        "description"
+      ],
+      "properties": {
+        "domain_id": {
+          "type": "string",
+          "enum": ["D01", "D02", "D03", "D04", "D05", "D06", "D07"]
+        },
+        "applicability": {
+          "type": "string",
+          "enum": ["applicable", "not_applicable"]
+        },
+        "description": {
+          "$ref": "#/$defs/nonBlankString",
+          "description": "Design decisions or justification for non-applicability."
+        }
+      }
+    },
+    "deliverableEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "deliverable_type",
+        "reference"
+      ],
+      "properties": {
+        "artifact_id": {
+          "$ref": "#/$defs/nonBlankString"
+        },
+        "deliverable_type": {
+          "type": "string",
+          "enum": ["A01", "A02", "A03", "A04", "A05", "A06", "A07"]
+        },
+        "reference": {
+          "$ref": "#/$defs/nonBlankString",
+          "description": "Repository path or stable external identifier."
+        }
+      }
+    },
+    "structuralDesign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "design_id",
+        "title",
+        "objective",
+        "accountable_party",
+        "domains",
+        "deliverables",
+        "limitations",
+        "status"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_type": {
+          "const": "structural_design"
+        },
+        "design_id": {
+          "$ref": "#/$defs/nonBlankString"
+        },
+        "title": {
+          "$ref": "#/$defs/nonBlankString"
+        },
+        "objective": {
+          "$ref": "#/$defs/nonBlankString"
+        },
+        "accountable_party": {
+          "$ref": "#/$defs/nonBlankString"
+        },
+        "domains": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/domainEntry"
+          },
+          "description": "Seven domain entries. Domain ID uniqueness and completeness are checked by the semantic validator."
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/deliverableEntry"
+          },
+          "description": "Referenced artifacts. Artifact ID uniqueness is checked within each design by the semantic validator."
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonBlankString"
+          },
+          "description": "Known limitations and unresolved risks. An empty array does not establish absence of risk."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "proposed", "reviewed"],
+          "description": "The reviewed status indicates review activity, not approval or operational safety."
+        }
+      }
+    },
+    "competencyAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "competency_id",
+        "maturity_level",
+        "design_id",
+        "evidence_artifact_ids",
+        "rationale"
+      ],
+      "properties": {
+        "competency_id": {
+          "type": "string",
+          "enum": ["C01", "C02", "C03", "C04", "C05", "C06", "C07"]
+        },
+        "maturity_level": {
+          "type": "string",
+          "enum": ["L0", "L1", "L2", "L3", "L4"]
+        },
+        "design_id": {
+          "$ref": "#/$defs/nonBlankString"
+        },
+        "evidence_artifact_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonBlankString"
+          },
+          "description": "References to one or more artifacts belonging to the identified design."
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonBlankString"
+        }
+      }
+    },
+    "architectPortfolio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "portfolio_id",
+        "holder",
+        "designs",
+        "assessments"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_type": {
+          "const": "architect_portfolio"
+        },
+        "portfolio_id": {
+          "$ref": "#/$defs/nonBlankString"
+        },
+        "holder": {
+          "$ref": "#/$defs/nonBlankString"
+        },
+        "designs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/structuralDesign"
+          }
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/competencyAssessment"
+          },
+          "description": "An empty array represents a portfolio with no competency maturity claims."
+        }
+      }
+    }
+  }
+}
