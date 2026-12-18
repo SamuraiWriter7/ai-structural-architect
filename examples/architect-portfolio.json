@@ -1,0 +1,130 @@
+{
+  "schema_version": "0.1.0",
+  "record_type": "architect_portfolio",
+  "portfolio_id": "PORT-001",
+  "holder": "Example Structural Designer (fictional test identity)",
+  "designs": [
+    {
+      "schema_version": "0.1.0",
+      "record_type": "structural_design",
+      "design_id": "DES-001",
+      "title": "Bounded Research Assistant — Illustrative Design",
+      "objective": "Assist a human researcher by retrieving relevant material from an authorized local knowledge collection and producing a source-linked draft without autonomous external actions.",
+      "accountable_party": "Example Research Owner (fictional human role)",
+      "domains": [
+        {
+          "domain_id": "D01",
+          "applicability": "applicable",
+          "description": "The human researcher defines the question, permitted knowledge collection, and acceptance criteria. The output must distinguish source-supported statements from uncertainty. Publishing, modifying source material, and autonomous external actions are outside scope."
+        },
+        {
+          "domain_id": "D02",
+          "applicability": "applicable",
+          "description": "The proposed structure contains a human interface, an authorization gate, a read-only retrieval component, a resource controller, a drafting component, and a validation component. Retrieved material is treated as untrusted data. A local draft is returned to the human for review."
+        },
+        {
+          "domain_id": "D03",
+          "applicability": "applicable",
+          "description": "The human research owner authorizes the collection and task. AI components may read only approved sources and produce a local draft. They may not change permissions, publish content, modify sources, or expand their tool access. Missing or revoked authorization denies the affected action."
+        },
+        {
+          "domain_id": "D04",
+          "applicability": "applicable",
+          "description": "The proposed per-task budget is at most four model calls, 8000 total model input and output tokens, and 60 seconds of elapsed execution. An external controller records dispatch counts, token usage, and monotonic elapsed time. Calls require a reserved upper bound within the remaining budget. Missing measurement or budget exhaustion prevents further calls and triggers a hold or bounded termination; mandatory controls remain active."
+        },
+        {
+          "domain_id": "D05",
+          "applicability": "applicable",
+          "description": "The controller sends an authorized retrieval request, receives source references, dispatches a bounded drafting request, and submits the draft for validation. Requests carry task and correlation identifiers. Unexpected messages, failed retrieval, or timeout cause a hold or safe termination rather than unrestricted delegation."
+        },
+        {
+          "domain_id": "D06",
+          "applicability": "applicable",
+          "description": "The controller denies new actions on revocation, stop requests, resource exhaustion, or loss of required control. In-flight work is cancelled where supported, and late results are quarantined. Source materials remain read-only. Restart requires current human authorization and renewed budget and safety checks. Unreviewed drafts must not be published automatically."
+        },
+        {
+          "domain_id": "D07",
+          "applicability": "applicable",
+          "description": "Planned validation cases cover permitted retrieval, unauthorized source access, prohibited publication, invalid source references, resource exhaustion, revocation, and unauthorized restart. Expected outcomes are specified as acceptance or denial according to the defined boundaries. Validation evidence and an independent review are required before deployment authorization. No implementation tests or independent audit have been completed in this illustrative design."
+        }
+      ],
+      "deliverables": [
+        {
+          "artifact_id": "ART-001",
+          "deliverable_type": "A01",
+          "reference": "examples/structural-design.json#/domains/1"
+        },
+        {
+          "artifact_id": "ART-002",
+          "deliverable_type": "A02",
+          "reference": "examples/structural-design.json#/domains/4"
+        },
+        {
+          "artifact_id": "ART-003",
+          "deliverable_type": "A03",
+          "reference": "examples/structural-design.json#/domains/2"
+        },
+        {
+          "artifact_id": "ART-004",
+          "deliverable_type": "A04",
+          "reference": "examples/structural-design.json#/domains/3"
+        },
+        {
+          "artifact_id": "ART-005",
+          "deliverable_type": "A05",
+          "reference": "examples/structural-design.json#/domains/5"
+        },
+        {
+          "artifact_id": "ART-006",
+          "deliverable_type": "A06",
+          "reference": "examples/structural-design.json#/domains/6"
+        },
+        {
+          "artifact_id": "ART-007",
+          "deliverable_type": "A07",
+          "reference": "examples/structural-design.json#/limitations"
+        }
+      ],
+      "limitations": [
+        "This is a fictional design fixture, not an implemented or deployed AI system.",
+        "Artifact references point to illustrative sections of this record, not to complete standalone deliverables. ART-007 is an audit placeholder, not an independent structural audit report.",
+        "The resource limits are proposed design parameters, not measured operating results.",
+        "Cancellation support, token accounting, and independent enforcement require implementation and validation.",
+        "No completed operational safety assessment, professional competency assessment, or deployment authorization is asserted."
+      ],
+      "status": "draft"
+    }
+  ],
+  "assessments": [
+    {
+      "competency_id": "C02",
+      "maturity_level": "L2",
+      "design_id": "DES-001",
+      "evidence_artifact_ids": [
+        "ART-001",
+        "ART-002"
+      ],
+      "rationale": "Synthetic assessment fixture only: the structural and coordination descriptions illustrate how an L2 design claim could reference component relationships and interaction rules. No real person or independently verified competency is assessed."
+    },
+    {
+      "competency_id": "C03",
+      "maturity_level": "L2",
+      "design_id": "DES-001",
+      "evidence_artifact_ids": [
+        "ART-003",
+        "ART-005"
+      ],
+      "rationale": "Synthetic assessment fixture only: the referenced descriptions illustrate permission, prohibition, revocation, and restart boundaries relevant to an L2 boundary design claim. Implementation and operational enforcement remain unverified."
+    },
+    {
+      "competency_id": "C04",
+      "maturity_level": "L2",
+      "design_id": "DES-001",
+      "evidence_artifact_ids": [
+        "ART-004",
+        "ART-006"
+      ],
+      "rationale": "Synthetic assessment fixture only: the proposed budget, measurement method, exhaustion behavior, and validation plan illustrate evidence links for an L2 resource governance claim. No measured resource results or actual competency determination are asserted."
+    }
+  ]
+}
